@@ -19,6 +19,8 @@ algorithms-sheet/
 │       ├── graph/               # 图算法
 │       │   └── dijkstra.py      # 最短路径
 │       ├── string/              # 字符串算法
+│       ├── matrix/              # 矩阵算法
+│       │   └── diagonal_traversal.py # 对角线遍历
 │       └── math/                # 数学算法
 ├── utils/                       # 工具函数
 │   └── common.py               # 通用工具
@@ -28,21 +30,31 @@ algorithms-sheet/
 ## 使用方法
 
 每个算法模板都包含：
-- 核心算法实现
-- 时间和空间复杂度分析
-- 使用示例和注释
+- 同一问题的多个算法变种实现
+- 每个函数独立的时间和空间复杂度分析
+- 完整的doctest测试用例（正常情况和边界情况）
+- 具体描述实现特点的函数命名
+- 详细的中文注释和使用示例
 
-## 导入模板
+## 测试验证
+
+每个算法模板都包含内置的doctest测试用例：
+
+```bash
+# 运行单个模板的所有测试
+python templates/algorithms/matrix/diagonal_traversal.py
+
+# 输出示例：
+# 18 tests in 4 items.
+# 18 passed and 0 failed.
+# Test passed.
+```
 
 ```python
-# 导入数据结构
-from templates.data_structures.linked_list import ListNode, reverse_linked_list
+# 在代码中快速测试
+from templates.algorithms.matrix.diagonal_traversal import diagonal_traversal_zigzag
 
-# 导入算法
-from templates.algorithms.search.binary_search import binary_search
-from templates.algorithms.sorting.quick_sort import quick_sort
-from templates.algorithms.dynamic_programming.knapsack import knapsack_01
-
-# 导入工具函数
-from utils.common import timer_decorator, TreeNode
+matrix = [[1,2,3],[4,5,6],[7,8,9]]
+result = diagonal_traversal_zigzag(matrix)
+print(result)  # [1, 2, 4, 7, 5, 3, 6, 8, 9]
 ```

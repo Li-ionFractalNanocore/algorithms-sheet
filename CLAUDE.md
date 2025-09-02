@@ -18,6 +18,7 @@
     - **dynamic_programming/**: 动态规划解决方案（背包问题、最长递增子序列等）
     - **graph/**: 图算法（Dijkstra、并查集等）
     - **string/**: 字符串处理算法（KMP、字典树等）
+    - **matrix/**: 矩阵算法（对角线遍历、螺旋遍历等）
     - **math/**: 数学算法和数论
 - **utils/**: 通用工具函数和辅助类
 - **docs/**: 文档文件
@@ -26,9 +27,11 @@
 
 每个算法模板遵循一致的格式：
 - 带有描述性文档字符串的函数实现
-- 中文注释中的时间和空间复杂度分析
-- 适用时包含同一算法的多个变种（如二分查找的左右边界）
-- 清晰的变量命名和注释
+- 每个函数独立的时间和空间复杂度分析
+- 同一文件包含同一问题的多个算法变种（如对角线遍历的不同实现方式）
+- 每个函数具有描述其实现特点的具体命名
+- 完整的doctest测试用例覆盖正常和边界情况
+- 清晰的变量命名和中文注释
 
 ## 开发指南
 
@@ -39,13 +42,17 @@
 2. **命名约定**: 使用描述性文件名（如 `binary_search.py`、`quick_sort.py`、`knapsack.py`）
 
 3. **模板格式**: 包含：
-   - 核心算法实现
-   - 文档字符串中的时间/空间复杂度：`时间复杂度: O(n), 空间复杂度: O(1)`
-   - 每个文件用注释写上简单的说明，每个算法写简单的介绍
+   - 同一问题的多个算法变种实现
+   - 每个函数独立的文档字符串，包含时间/空间复杂度：`时间复杂度: O(n), 空间复杂度: O(1)`
+   - 每个函数具体描述其实现特点的命名（如`diagonal_traversal_zigzag`、`diagonal_traversal_bucket`）
+   - 完整的doctest测试用例，包含正常情况和边界情况
+   - 文件顶部的算法问题总体描述
+   - 文件底部的doctest运行代码：`if __name__ == "__main__": import doctest; doctest.testmod(verbose=True)`
 
 4. **Python 包结构**: 每个目录包含 `__init__.py` 以支持合适的导入，如：
    ```python
    from templates.algorithms.search.binary_search import binary_search
+   from templates.algorithms.matrix.diagonal_traversal import diagonal_traversal_zigzag, diagonal_traversal_bucket
    from templates.data_structures.linked_list import ListNode
    ```
 
@@ -56,10 +63,27 @@
 
 ## 测试和验证
 
-由于这是一个模板仓库，测试通过以下方式进行：
-- 手动验证算法正确性
-- 使用测试用例运行单个模板文件
-- 使用 Python REPL 进行快速验证：`python3 -c "from templates.algorithms.search.binary_search import binary_search; print(binary_search([1,2,3,4,5], 3))"`
+每个算法模板都包含内置的doctest测试用例，测试方式：
+
+1. **运行单个模板文件的所有测试**：
+   ```bash
+   python templates/algorithms/matrix/diagonal_traversal.py
+   ```
+
+2. **在Python REPL中快速验证**：
+   ```python
+   from templates.algorithms.matrix.diagonal_traversal import diagonal_traversal_zigzag
+   print(diagonal_traversal_zigzag([[1,2,3],[4,5,6],[7,8,9]]))
+   ```
+
+3. **运行特定函数的doctest**：
+   ```python
+   import doctest
+   from templates.algorithms.matrix import diagonal_traversal
+   doctest.run_docstring_examples(diagonal_traversal.diagonal_traversal_zigzag, globals(), verbose=True)
+   ```
+
+所有测试用例都覆盖正常情况和边界情况（如空矩阵、单元素矩阵等）。
 
 ## 导入模式
 
